@@ -8,3 +8,6 @@ window.FATIADOS_FIREBASE = {
   messagingSenderId: "112810254475",
   appId: "1:112810254475:web:b15a4913354bda407ab48e"
 };
+
+// Endereço do site (app + vitrine das TVs), publicado no GitHub Pages
+window.FATIADOS_SITE = 'https://kiwie100.github.io/kiwie100/';
