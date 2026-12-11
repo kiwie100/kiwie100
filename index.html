@@ -6,17 +6,28 @@
     <meta name="theme-color" content="#c2410c" />
     <meta name="description" content="Controle de produção, estoque, códigos e área de venda do setor de fatiados" />
     <title>Fatiados</title>
+    <script>
+      // aplica o tema antes de desenhar (evita piscar branco no modo escuro)
+      try {
+        var a = JSON.parse(localStorage.getItem('fatiados.aparencia') || '{}'), t = a.theme, d = false, n = new Date(), m = n.getHours() * 60 + n.getMinutes();
+        var mm = function (x) { x = String(x || '').split(':'); return (+x[0] || 0) * 60 + (+x[1] || 0); };
+        if (t === 'escuro') d = true;
+        else if (t === 'sistema') d = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        else if (t === 'auto') { var de = mm(a.noiteDe || '18:00'), ate = mm(a.noiteAte || '06:00'); d = de <= ate ? m >= de && m < ate : m >= de || m < ate; }
+        document.documentElement.setAttribute('data-theme', d ? 'dark' : 'light');
+      } catch (e) {}
+    </script>
     <!--pwa-->
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <script src="./config.js"></script>
     <!--/pwa-->
-    <script type="module" crossorigin src="./assets/main-Cju3MWL0.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vitrine-CpMB0ZXB.js">
+    <script type="module" crossorigin src="./assets/main-BYchCyqL.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/vitrine-CCxe2kIX.js">
     <link rel="modulepreload" crossorigin href="./assets/defaults-XLt75MWB.js">
     <link rel="stylesheet" crossorigin href="./assets/vitrine-BSue9Kea.css">
-    <link rel="stylesheet" crossorigin href="./assets/main-C-SGizI8.css">
+    <link rel="stylesheet" crossorigin href="./assets/main-CA3JJpFp.css">
     <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
     <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
   </head>
@@ -25,7 +36,7 @@
     <div id="modal-root"></div>
     <div id="toast-root"></div>
     <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
-    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-CNxAnXg8.js"></script>
-    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/main-legacy-Db1SObVk.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+    <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/polyfills-legacy-BMRa0lHP.js"></script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/main-legacy-Iec5aTNh.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
   </body>
 </html>
